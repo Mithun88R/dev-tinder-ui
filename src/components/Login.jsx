@@ -8,6 +8,7 @@ import { BASE_URL } from "../utils/constants";
 const Login = () => {
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ const Login = () => {
       dispatch(addUser(res.data));
       navigate("/");
     } catch (err) {
-      console.error(err.message);
+      setError(err?.response?.data || "Something went wrong");
     }
   };
   return (
@@ -62,6 +63,7 @@ const Login = () => {
               />
             </fieldset>
             <div className="card-actions p-2 justify-end">
+              <p className="text-red-500">{error}</p>
               <button className="btn btn-primary" onClick={handleLogin}>
                 Login
               </button>
