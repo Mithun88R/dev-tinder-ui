@@ -4,6 +4,8 @@ import Body from "./components/Body";
 import Profile from "./components/Profile";
 import Login from "./components/Login";
 import Feed from "./components/Feed";
+import axios from "axios";
+import { BASE_URL } from "./utils/constants";
 
 function App() {
   return (
