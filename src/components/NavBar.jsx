@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 
 const NavBar = () => {
   const user = useSelector((store) => store.user);
-  console.log("store User :", user);
+  // console.log("store User :", user);
 
   return (
     <div>
