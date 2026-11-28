@@ -29,7 +29,7 @@ const Header = () => {
     <div>
       <div className="navbar bg-black shadow-sm">
         <div className="flex-1">
-          <Link to="/" className="btn btn-ghost text-xl">
+          <Link to="/feeds" className="btn btn-ghost text-xl">
             DevTinder
           </Link>
         </div>
@@ -56,7 +56,6 @@ const Header = () => {
                 <li>
                   <Link to="/profile" className="justify-between">
                     Profile
-                    <span className="badge">New</span>
                   </Link>
                 </li>
                 <li>

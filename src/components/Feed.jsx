@@ -14,6 +14,7 @@ const Feed = () => {
         const res = await axios.get(BASE_URL + "/user/feed", {
           withCredentials: true,
         });
+        console.log("feeds", res);
         dispatch(addFeeds(res.data));
       }
     } catch (err) {

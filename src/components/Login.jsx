@@ -24,7 +24,7 @@ const Login = () => {
         { withCredentials: true },
       );
       dispatch(addUser(res.data));
-      navigate("/");
+      navigate("/feeds");
     } catch (err) {
       setError(err?.response?.data || "Something went wrong");
     }

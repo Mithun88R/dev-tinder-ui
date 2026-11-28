@@ -2,18 +2,25 @@ import axios from "axios";
 import React, { useEffect } from "react";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
-import { addRequest } from "../redux/slices/requestSlice";
+import { addRequest, removeRequest } from "../redux/slices/requestSlice";
+import { removeFeeds } from "../redux/slices/feedSlice";
 
 const Requests = () => {
   const requestData = useSelector((store) => store.requests);
+  const loginUser = useSelector((store) => store.user);
 
   console.log("requestData", requestData);
   const dispatch = useDispatch();
+
   const fetchRequest = async () => {
     try {
-      const res = await axios.get(BASE_URL + "/user/request/received", {
-        withCredentials: true,
-      });
+      const res = await axios.get(
+        BASE_URL + "/user/request/received",
+
+        {
+          withCredentials: true,
+        },
+      );
       console.log(res.data.data);
       console.log("request", res);
       dispatch(addRequest(res.data.data));
@@ -24,6 +31,19 @@ const Requests = () => {
   useEffect(() => {
     fetchRequest();
   }, []);
+
+  const reviewRequest = async (status, _id) => {
+    try {
+      const res = await axios.post(
+        BASE_URL + "/request/receive/" + status + "/" + _id,
+        {},
+        { withCredentials: true },
+      );
+      dispatch(removeRequest(_id));
+    } catch (err) {
+      console.log(err.message);
+    }
+  };
 
   if (!requestData) return;
 
@@ -58,8 +78,18 @@ const Requests = () => {
               {/* <p>{skills.split(",")}</p> */}
             </div>
             <div className="p-2 m-2 ">
-              <button className="btn btn-secondary mx-2">Reject</button>
-              <button className="btn btn-primary mx-2">Accept</button>
+              <button
+                className="btn btn-secondary mx-2"
+                onClick={() => reviewRequest("rejected", request._id)}
+              >
+                Reject
+              </button>
+              <button
+                className="btn btn-primary mx-2"
+                onClick={() => reviewRequest("accepted", request._id)}
+              >
+                Accept
+              </button>
             </div>
           </div>
         );
