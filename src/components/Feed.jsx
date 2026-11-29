@@ -2,7 +2,7 @@ import axios from "axios";
 import React, { useEffect } from "react";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
-import { addFeeds } from "../redux/slices/feedSlice";
+import { addFeeds, removeFeeds } from "../redux/slices/feedSlice";
 import UserCard from "./UserCard";
 
 const Feed = () => {
@@ -25,7 +25,9 @@ const Feed = () => {
   useEffect(() => {
     feedData();
   }, []);
+  if (!feeds) return;
 
+  if (feeds.length == 0) return <h1>No Feed Found</h1>;
   return (
     feeds && (
       <div className="flex justify-center">

@@ -3,11 +3,9 @@ import React, { useEffect } from "react";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
 import { addRequest, removeRequest } from "../redux/slices/requestSlice";
-import { removeFeeds } from "../redux/slices/feedSlice";
 
 const Requests = () => {
   const requestData = useSelector((store) => store.requests);
-  const loginUser = useSelector((store) => store.user);
 
   console.log("requestData", requestData);
   const dispatch = useDispatch();

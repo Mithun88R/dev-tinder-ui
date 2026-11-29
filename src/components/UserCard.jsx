@@ -1,11 +1,23 @@
+import axios from "axios";
 import React from "react";
+import { BASE_URL } from "../utils/constants";
+import { useDispatch } from "react-redux";
+import { removeFeeds } from "../redux/slices/feedSlice";
 
 const UserCard = ({ user }) => {
-  console.log(user);
-  const handleUserFeed = async (status) => {
+  console.log("user", user);
+  const dispatch = useDispatch();
+
+  const handleSendRequest = async (status, _id) => {
     try {
+      const res = await axios.post(
+        BASE_URL + "/request/send/" + status + "/" + _id,
+        {},
+        { withCredentials: true },
+      );
+      dispatch(removeFeeds(_id));
     } catch (err) {
-      console.log(err?.response?.data);
+      console.log(err.message);
     }
   };
 
@@ -28,13 +40,13 @@ const UserCard = ({ user }) => {
         <div className="card-actions ">
           <button
             className="btn btn-error"
-            onClick={() => handleUserFeed("ignored")}
+            onClick={() => handleSendRequest("ignored", user?._id)}
           >
             Ignore
           </button>
           <button
             className="btn btn-primary"
-            onClick={() => handleUserFeed("interested")}
+            onClick={() => handleSendRequest("interested", user?._id)}
           >
             Interested
           </button>
