@@ -40,3 +40,30 @@ Expected installation flow
 5. Verify Node.js and npm
 
 install same version you use in project.
+
+copy the clone projects url from git hub both one by one and type git clone and the copied url
+
+type ls
+u can see the folders
+
+now go to your frond end folder and give
+
+# npm i
+
+# npm run build
+
+# sudo apt update ---> it will update the system
+
+# sudo apt install nginx
+
+# sudo systemctl start nginx
+
+# sudo systemctl enable nginx
+
+now need to copy build files into var/www/html/
+
+# sudo scp -r dist/\* /var/www/html/
+
+sudo to get root level permission
+scp for coping
+-r Recursive
