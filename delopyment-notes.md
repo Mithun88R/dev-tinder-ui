@@ -44,9 +44,11 @@ install same version you use in project.
 copy the clone projects url from git hub both one by one and type git clone and the copied url
 
 type ls
-u can see the folders
+you can see the folders
 
-now go to your frond end folder and give
+# **Front End**
+
+now go to your front end folder and give
 
 # npm i
 
@@ -55,6 +57,8 @@ now go to your frond end folder and give
 # sudo apt update ---> it will update the system
 
 # sudo apt install nginx
+
+nginx is a web server it can also act as an load balancer.
 
 # sudo systemctl start nginx
 
@@ -67,3 +71,68 @@ now need to copy build files into var/www/html/
 sudo to get root level permission
 scp for coping
 -r Recursive
+
+Enable port 80 in public ip in aws
+
+click in EC2 instance
+below click on security tab
+where you can find security groups - click on that
+in which you can find
+
+# inbound rules
+
+click on Edit inbound rules
+
+Click Add rule
+
+and add 80 in port range and 0.0.0.0/0 in source
+
+**Back End**
+
+for running the back end cd dev-tinder
+then type npm start
+
+it will start the server
+
+now we need to install pm2 which is used to run 24/7
+
+# pm2
+
+PM2 is a daemon process manager that will help you manage and keep your application online 24/7
+
+# npm install pm2 -g
+
+then type
+pm2 start npm -- start
+pm2 logs - for checking the logs
+
+pm2 flush npm -- > name --> this is to clear the logs
+
+pm2 list --> for listing the processer
+
+pm2 stop npm --> for stopping the processor
+
+pm2 delete npm --> for delete the processor
+
+for custom name we need to give
+
+pm2 start npm --name "devtinder-backend" -- start
+
+sudo nano /etc/nginx/sites-available/default
+
+- config nginx - /etc/nginx/sites-available/default
+- restart nginx - sudo systemctl restart nginx
+- Modify the BASEURL in frontend project to "/api"
+
+nginx config :
+
+server_name 54.252.186.158;
+
+    location /api/ {
+        proxy_pass http://localhost:5555/;  # Pass the request to the Node.js app
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
