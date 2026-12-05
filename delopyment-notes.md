@@ -136,3 +136,22 @@ server_name 54.252.186.158;
         proxy_set_header Host $host;
         proxy_cache_bypass $http_upgrade;
     }
+
+# Adding a Custom Domain name
+
+- Login to GoDaddy and purchase domain name
+- sign up cloudflare
+- change the nameserver on godaddy and point it to cloudflare
+- wait for some time till your name server gets updated.
+
+# Email Sending via SES
+
+- aws ses(Simple Email Service)
+- Create a IAM User
+- Give Access to AmazonSESFullAccess
+- Amazon SES - Create an Identity
+- verify your domain name
+- verify an email address
+- https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/ses-examples-sending-email.html
+
+- https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javascriptv3/example_code/ses#code-examples
